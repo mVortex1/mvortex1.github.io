@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const writeups = await getCollection('writeups', ({ data }) => !data.draft);
+  return writeups.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={`${entry.data.title} — Vortex`} description={entry.data.summary}>
+  <article>
+    <div style="margin-bottom: 1.75rem;">
+      <a href="/writeups" class="btn btn-sm">&larr; Writeups</a>
+    </div>
+
+    <header class="article-header">
+      <div class="mono article-date">{entry.data.date}</div>
+      <h1>{entry.data.title}</h1>
+      <p class="article-summary">{entry.data.summary}</p>
+      <div class="tags">
+        {entry.data.tags.map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

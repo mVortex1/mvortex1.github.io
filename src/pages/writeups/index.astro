@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const writeups = (await getCollection('writeups', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.localeCompare(a.data.date)
+);
+---
+
+<BaseLayout title="Writeups — Vortex" description="Physics notes, derivations, and computational writeups.">
+  <section>
+    <div class="section-head" style="margin-bottom: 1.5rem;">
+      <h1>Writeups</h1>
+    </div>
+
+    {
+      writeups.length > 0 ? (
+        <div class="writeup-list">
+          {writeups.map((entry) => (
+            <a href={`/writeups/${entry.id}`} class="writeup-row">
+              <span class="mono writeup-date">{entry.data.date}</span>
+              <div>
+                <div class="writeup-title">{entry.data.title}</div>
+                <div class="writeup-summary">{entry.data.summary}</div>
+                <div class="tags" style="margin-top: 0.6rem;">
+                  {entry.data.tags.map((tag) => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-note">No writeups published yet.</p>
+      )
+    }
+  </section>
+</BaseLayout>

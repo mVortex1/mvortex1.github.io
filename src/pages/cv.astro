@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="CV — Vortex" description="Curriculum Vitae — 4th-year MPhys Theoretical Physics student.">
+  <section>
+    <div class="section-head">
+      <h1>Curriculum Vitae</h1>
+      <div class="btn-row no-print">
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+          Print / Save PDF
+        </button>
+        <a href="mailto:jazibimran11@gmail.com" class="btn btn-sm">Email</a>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom: 1.5rem;">
+      <h2 class="cv-heading">Education</h2>
+      <div class="cv-item">
+        <div class="cv-date">2023 — Present</div>
+        <div>
+          <h3>MPhys Theoretical Physics (4th Year)</h3>
+          <div class="cv-org">[University Name]</div>
+          <ul class="cv-bullets">
+            <li>Final-year MPhys research project / thesis: [Add thesis topic &amp; supervisor].</li>
+            <li>Key modules: Quantum Field Theory, General Relativity, Statistical Mechanics, Computational Physics.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom: 1.5rem;">
+      <h2 class="cv-heading">Research &amp; Technical Experience</h2>
+      <div class="cv-item">
+        <div class="cv-date">2025 — 2026</div>
+        <div>
+          <h3>MPhys Final-Year Research Project</h3>
+          <div class="cv-org">Theoretical Physics Group</div>
+          <ul class="cv-bullets">
+            <li>Analytical derivation and numerical simulation of [replace with your research focus].</li>
+            <li>Built reproducible simulation and plotting pipelines in Python / LaTeX.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel grid-2">
+      <div>
+        <h2 class="cv-heading">Technical Skills</h2>
+        <div class="tags">
+          <span class="tag tag-cobalt">Python</span>
+          <span class="tag tag-cobalt">NumPy / SciPy</span>
+          <span class="tag tag-cobalt">Rust / C++</span>
+          <span class="tag">Mathematica / SymPy</span>
+          <span class="tag">LaTeX</span>
+          <span class="tag">Linux / NixOS</span>
+          <span class="tag">Git</span>
+        </div>
+      </div>
+      <div>
+        <h2 class="cv-heading">Contact</h2>
+        <p style="margin-bottom: 0;">
+          <a href="mailto:jazibimran11@gmail.com">jazibimran11@gmail.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

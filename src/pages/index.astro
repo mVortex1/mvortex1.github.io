@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../data/projects';
+
+const featuredProjects = projects.filter((p) => p.featured);
+const writeups = (await getCollection('writeups', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.localeCompare(a.data.date)
+);
+---
+
+<BaseLayout title="Vortex">
+  <section class="hero">
+    <h1>Vortex</h1>
+    <p class="hero-lead">
+      4th-year MPhys Theoretical Physics student. Notes on physics, computational projects, and CV.
+    </p>
+    <div class="btn-row">
+      <a href="/projects" class="btn btn-primary">Projects</a>
+      <a href="/writeups" class="btn">Writeups</a>
+      <a href="/cv" class="btn">CV</a>
+      <a href="mailto:jazibimran11@gmail.com" class="btn">Email</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <a href="/projects" class="section-link">All projects &rarr;</a>
+    </div>
+    {
+      featuredProjects.length > 0 ? (
+        <div class="grid-2">
+          {featuredProjects.map((project) => (
+            <article class="card">
+              <div>
+                <div class="card-meta">
+                  <span>{project.category}</span>
+                  <span>{project.year}</span>
+                </div>
+                <h3 class="card-title">{project.title}</h3>
+                <p class="card-desc">{project.summary}</p>
+              </div>
+              <div>
+                <div class="tags" style="margin-bottom: 0.9rem;">
+                  {project.tags.map((tag) => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+                <div class="btn-row">
+                  {project.writeup && (
+                    <a href={project.writeup} class="btn btn-sm">
+                      Writeup
+                    </a>
+                  )}
+                  {project.repo && (
+                    <a href={project.repo} class="btn btn-sm" target="_blank" rel="noreferrer">
+                      Source
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-note">No projects listed yet.</p>
+      )
+    }
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Writeups</h2>
+      <a href="/writeups" class="section-link">All writeups &rarr;</a>
+    </div>
+    {
+      writeups.length > 0 ? (
+        <div class="writeup-list">
+          {writeups.map((entry) => (
+            <a href={`/writeups/${entry.id}`} class="writeup-row">
+              <span class="mono writeup-date">{entry.data.date}</span>
+              <div>
+                <div class="writeup-title">{entry.data.title}</div>
+                <div class="writeup-summary">{entry.data.summary}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-note">No writeups published yet.</p>
+      )
+    }
+  </section>
+</BaseLayout>

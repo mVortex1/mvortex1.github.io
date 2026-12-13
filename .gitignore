@@ -1,0 +1,25 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+.output/
+.astro/
+.next/
+public/
+
+# Nix / direnv
+.direnv/
+result
+result-*
+
+# OS & editor
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Environment
+.env
+.env.*
+!.env.example

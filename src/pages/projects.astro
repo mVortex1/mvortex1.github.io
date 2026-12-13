@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../data/projects';
+
+const categories = ['all', 'physics', 'systems', 'tooling'] as const;
+---
+
+<BaseLayout title="Projects — Vortex" description="Technical and computational projects by Vortex.">
+  <section>
+    <div class="section-head" style="margin-bottom: 1.5rem;">
+      <h1>Projects</h1>
+    </div>
+
+    {
+      projects.length > 0 ? (
+        <>
+          <div class="btn-row" style="margin-bottom: 1.5rem;" role="group" aria-label="Filter projects">
+            {categories.map((cat, idx) => (
+              <button
+                type="button"
+                class:list={['btn btn-sm', { 'is-active': idx === 0 }]}
+                data-filter={cat}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div class="grid-2" id="project-grid">
+            {projects.map((project) => (
+              <article class="card" data-category={project.category}>
+                <div>
+                  <div class="card-meta">
+                    <span>{project.category}</span>
+                    <span>{project.year}</span>
+                  </div>
+                  <h2 class="card-title">{project.title}</h2>
+                  <p class="card-desc">{project.summary}</p>
+                </div>
+                <div>
+                  <div class="tags" style="margin-bottom: 0.9rem;">
+                    {project.tags.map((tag) => (
+                      <span class="tag">{tag}</span>
+                    ))}
+                  </div>
+                  <div class="btn-row">
+                    {project.writeup && (
+                      <a href={project.writeup} class="btn btn-sm btn-primary">
+                        Writeup
+                      </a>
+                    )}
+                    {project.repo && (
+                      <a href={project.repo} class="btn btn-sm" target="_blank" rel="noreferrer">
+                        Source
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </>
+      ) : (
+        <p class="empty-note">Nothing listed here yet.</p>
+      )
+    }
+  </section>
+
+  {
+    projects.length > 0 && (
+      <script>
+        const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+        const cards = document.querySelectorAll<HTMLElement>('#project-grid [data-category]');
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+            buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+            cards.forEach((card) => {
+              const match = filter === 'all' || card.dataset.category === filter;
+              card.style.display = match ? '' : 'none';
+            });
+          });
+        });
+      </script>
+    )
+  }
+</BaseLayout>
