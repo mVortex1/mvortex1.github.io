@@ -18,7 +18,8 @@
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --max-w: 680px;
+  --max-w: 840px;
+  --max-w-home: 680px;
 }
 
 *,
@@ -78,6 +79,10 @@ main.home-main {
   display: flex;
   align-items: center;
   padding: 4rem 0;
+}
+
+.home-main .container {
+  max-width: var(--max-w-home);
 }
 
 /* Top bar (inner pages only) */
@@ -363,7 +368,7 @@ p {
   margin: 0.4rem 0 0.75rem;
   font-size: 0.95rem;
   color: var(--text-muted);
-  max-width: 60ch;
+  max-width: 70ch;
 }
 
 .project-foot {
