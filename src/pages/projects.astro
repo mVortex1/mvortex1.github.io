@@ -7,59 +7,55 @@ const categories = ['all', 'physics', 'systems', 'tooling'] as const;
 
 <BaseLayout title="Projects — Vortex" description="Technical and computational projects by Vortex.">
   <section>
-    <div class="section-head" style="margin-bottom: 1.5rem;">
+    <div class="page-head">
       <h1>Projects</h1>
-    </div>
-
-    {
-      projects.length > 0 ? (
-        <>
-          <div class="btn-row" style="margin-bottom: 1.5rem;" role="group" aria-label="Filter projects">
+      {
+        projects.length > 0 && (
+          <div class="btn-row" role="group" aria-label="Filter projects">
             {categories.map((cat, idx) => (
               <button
                 type="button"
-                class:list={['btn btn-sm', { 'is-active': idx === 0 }]}
+                class:list={['btn', { 'is-active': idx === 0 }]}
                 data-filter={cat}
               >
                 {cat}
               </button>
             ))}
           </div>
+        )
+      }
+    </div>
 
-          <div class="grid-2" id="project-grid">
-            {projects.map((project) => (
-              <article class="card" data-category={project.category}>
-                <div>
-                  <div class="card-meta">
-                    <span>{project.category}</span>
-                    <span>{project.year}</span>
-                  </div>
-                  <h2 class="card-title">{project.title}</h2>
-                  <p class="card-desc">{project.summary}</p>
+    {
+      projects.length > 0 ? (
+        <div class="project-list" id="project-grid">
+          {projects.map((project) => (
+            <article class="project-item" data-category={project.category}>
+              <div class="project-top">
+                <h2 class="project-title">{project.title}</h2>
+                <span class="project-meta">
+                  {project.category} &middot; {project.year}
+                </span>
+              </div>
+              <p class="project-desc">{project.summary}</p>
+              <div class="project-foot">
+                <div class="tags">
+                  {project.tags.map((tag) => (
+                    <span class="tag">#{tag}</span>
+                  ))}
                 </div>
-                <div>
-                  <div class="tags" style="margin-bottom: 0.9rem;">
-                    {project.tags.map((tag) => (
-                      <span class="tag">{tag}</span>
-                    ))}
-                  </div>
-                  <div class="btn-row">
-                    {project.writeup && (
-                      <a href={project.writeup} class="btn btn-sm btn-primary">
-                        Writeup
-                      </a>
-                    )}
-                    {project.repo && (
-                      <a href={project.repo} class="btn btn-sm" target="_blank" rel="noreferrer">
-                        Source
-                      </a>
-                    )}
-                  </div>
+                <div class="inline-links">
+                  {project.writeup && <a href={project.writeup}>writeup &rarr;</a>}
+                  {project.repo && (
+                    <a href={project.repo} target="_blank" rel="noreferrer">
+                      source &nearr;
+                    </a>
+                  )}
                 </div>
-              </article>
-            ))}
-          </div>
-        </>
+              </div>
+            </article>
+          ))}
+        </div>
       ) : (
         <p class="empty-note">Nothing listed here yet.</p>
       )

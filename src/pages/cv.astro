@@ -4,17 +4,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout title="CV — Vortex" description="Curriculum Vitae — 4th-year MPhys Theoretical Physics student.">
   <section>
-    <div class="section-head">
+    <div class="page-head">
       <h1>Curriculum Vitae</h1>
       <div class="btn-row no-print">
-        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
-          Print / Save PDF
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          Print / PDF
         </button>
-        <a href="mailto:jazibimran11@gmail.com" class="btn btn-sm">Email</a>
+        <a href="mailto:jazibimran11@gmail.com" class="btn">Email</a>
       </div>
     </div>
 
-    <div class="panel" style="margin-bottom: 1.5rem;">
+    <div class="cv-section">
       <h2 class="cv-heading">Education</h2>
       <div class="cv-item">
         <div class="cv-date">2023 — Present</div>
@@ -29,8 +29,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
 
-    <div class="panel" style="margin-bottom: 1.5rem;">
-      <h2 class="cv-heading">Research &amp; Technical Experience</h2>
+    <div class="cv-section">
+      <h2 class="cv-heading">Research &amp; Experience</h2>
       <div class="cv-item">
         <div class="cv-date">2025 — 2026</div>
         <div>
@@ -44,25 +44,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
 
-    <div class="panel grid-2">
-      <div>
-        <h2 class="cv-heading">Technical Skills</h2>
-        <div class="tags">
-          <span class="tag tag-cobalt">Python</span>
-          <span class="tag tag-cobalt">NumPy / SciPy</span>
-          <span class="tag tag-cobalt">Rust / C++</span>
-          <span class="tag">Mathematica / SymPy</span>
-          <span class="tag">LaTeX</span>
-          <span class="tag">Linux / NixOS</span>
-          <span class="tag">Git</span>
-        </div>
-      </div>
-      <div>
-        <h2 class="cv-heading">Contact</h2>
-        <p style="margin-bottom: 0;">
-          <a href="mailto:jazibimran11@gmail.com">jazibimran11@gmail.com</a>
-        </p>
-      </div>
+    <div class="cv-section">
+      <h2 class="cv-heading">Technical</h2>
+      <p class="skill-list">
+        Python (NumPy, SciPy, SymPy) &middot; Rust / C++ &middot; Mathematica &middot; LaTeX &middot; Linux / NixOS &middot; Git
+      </p>
+    </div>
+
+    <div class="cv-section">
+      <h2 class="cv-heading">Contact</h2>
+      <p style="margin-bottom: 0;">
+        <a href="mailto:jazibimran11@gmail.com">jazibimran11@gmail.com</a>
+      </p>
     </div>
   </section>
 </BaseLayout>

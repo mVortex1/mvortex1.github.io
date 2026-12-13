@@ -16,19 +16,25 @@ const { Content } = await render(entry);
 
 <BaseLayout title={`${entry.data.title} — Vortex`} description={entry.data.summary}>
   <article>
-    <div style="margin-bottom: 1.75rem;">
-      <a href="/writeups" class="btn btn-sm">&larr; Writeups</a>
+    <div style="margin-bottom: 1.5rem;">
+      <a href="/writeups" class="mono" style="font-size: 0.78rem; color: var(--text-dim); text-decoration: none;">
+        &larr; writeups
+      </a>
     </div>
 
     <header class="article-header">
       <div class="mono article-date">{entry.data.date}</div>
       <h1>{entry.data.title}</h1>
       <p class="article-summary">{entry.data.summary}</p>
-      <div class="tags">
-        {entry.data.tags.map((tag) => (
-          <span class="tag">{tag}</span>
-        ))}
-      </div>
+      {
+        entry.data.tags.length > 0 && (
+          <div class="tags">
+            {entry.data.tags.map((tag) => (
+              <span class="tag">#{tag}</span>
+            ))}
+          </div>
+        )
+      }
     </header>
 
     <div class="prose">

@@ -9,7 +9,7 @@ const writeups = (await getCollection('writeups', ({ data }) => !data.draft)).so
 
 <BaseLayout title="Writeups — Vortex" description="Physics notes, derivations, and computational writeups.">
   <section>
-    <div class="section-head" style="margin-bottom: 1.5rem;">
+    <div class="page-head">
       <h1>Writeups</h1>
     </div>
 
@@ -22,11 +22,6 @@ const writeups = (await getCollection('writeups', ({ data }) => !data.draft)).so
               <div>
                 <div class="writeup-title">{entry.data.title}</div>
                 <div class="writeup-summary">{entry.data.summary}</div>
-                <div class="tags" style="margin-top: 0.6rem;">
-                  {entry.data.tags.map((tag) => (
-                    <span class="tag">{tag}</span>
-                  ))}
-                </div>
               </div>
             </a>
           ))}
